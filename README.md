@@ -7,6 +7,16 @@ This is a cleaned-up template of a real, running setup. All names, IPs and secre
 
 → **How it all fits together: [ARCHITECTURE.md](ARCHITECTURE.md)**
 
+## A note on the engine (2026-12)
+
+This template sets the server up with **Docker Compose**, which is the quickest way to get going. The real
+setup it is based on has since moved to **rootless Podman**: every service runs under its own login-less
+account with no admin rights, a pinned seccomp and AppArmor profile, a read-only root filesystem and, where
+it can, no network of its own. The goal is that a service which is taken over cannot reach the rest of the box.
+
+The steps below are unchanged and still work. The Podman hardening is its own larger piece of work and is not
+in this template yet.
+
 ## What you get
 
 | Service | URL | What it does |
